@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz Lingkaran</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0e27;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #11163a;
+      width: 500px;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 0;
+    }
+
+    .timer {
+      text-align: right;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #00ffcc;
+    }
+
+    .timer.red {
+      color: #ff4d4d;
+    }
+
+    .progress {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #aaaaaa;
+    }
+
+    .opsi label {
+      display: block;
+      padding: 10px;
+      border: 1px solid #2a2f5c;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .opsi label:hover {
+      background: #1a1f4d;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00ffcc;
+      border: none;
+      color: #000;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #00ddb3;
+    }
+
+    #hasil {
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Quiz Matematika</h2>
+  <div class="timer">Sisa waktu: <span id="timer">60</span> detik</div>
+  <div class="progress" id="progress"></div>
+  <div id="quiz"></div>
+  <button id="nextBtn">Next</button>
+  <h3 id="hasil"></h3>
+</div>
+
+<script>
+
+// ================= BANK SOAL =================
+const bankSoal = [
+  {
+    pertanyaan: "Tentukan pusat dan jari-jari dari persamaan: x² + y² − 6x + 8y − 11 = 0",
+    opsi: [
+      "Pusat (3, -4) dan r = 6",
+      "Pusat (-3, 4) dan r = 6",
+      "Pusat (3, 4) dan r = 5",
+      "Pusat (-3, -4) dan r = 5"
+    ],
+    jawaban: "Pusat (3, -4) dan r = 6"
+  },
+  {
+    pertanyaan: "Tentukan persamaan lingkaran berpusat di (2, −1) dan r = 5 dalam bentuk umum.",
+    opsi: [
+      "x² + y² - 4x + 2y - 20 = 0",
+      "x² + y² + 4x - 2y - 20 = 0",
+      "x² + y² - 2x + y - 25 = 0",
+      "x² + y² - 4x - 2y - 25 = 0"
+    ],
+    jawaban: "x² + y² - 4x + 2y - 20 = 0"
+  },
+  {
+    pertanyaan: "Diketahui x² + y² + 4x − 10y + 13 = 0. Tentukan pusat dan jari-jari!",
+    opsi: [
+      "Pusat (-2, 5) dan r = 4",
+      "Pusat (2, -5) dan r = 4",
+      "Pusat (-2, -5) dan r = 4",
+      "Pusat (-2, 5) dan r = 5"
+    ],
+    jawaban: "Pusat (-2, 5) dan r = 4"
+  },
+  {
+    pertanyaan: "Jika x² + y² − 8x − 4y + k = 0 dan r = 5, tentukan nilai k!",
+    opsi: ["k = 5","k = 25","k = -5","k = 9"],
+    jawaban: "k = 5"
+  },
+  {
+    pertanyaan: "Carilah bentuk umum dari (x - 4)² + (y + 3)² = 6²",
+    opsi: [
+      "x² + y² - 8x + 6y - 11 = 0",
+      "x² + y² - 4x + 3y - 36 = 0",
+      "x² + y² - 8x - 6y - 36 = 0",
+      "x² + y² - 8x + 6y - 36 = 0"
+    ],
+    jawaban: "x² + y² - 8x + 6y - 11 = 0"
+  }
+];
+
+
+// ================= SHUFFLE =================
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+const soalAcak = shuffle([...bankSoal]);
+
+let currentIndex = 0;
+let skor = 0;
+let waktu = 60;
+let timerInterval;
+let jawabanUser = [];
+
+const quizDiv = document.getElementById("quiz");
+const nextBtn = document.getElementById("nextBtn");
+const progressText = document.getElementById("progress");
+const timerElement = document.getElementById("timer");
+const timerContainer = document.querySelector(".timer");
+
+function mulaiTimer() {
+  waktu = 60;
+  timerElement.innerText = waktu;
+  timerContainer.classList.remove("red");
+
+  clearInterval(timerInterval);
+
+  timerInterval = setInterval(() => {
+    waktu--;
+    timerElement.innerText = waktu;
+
+    if (waktu <= 10) {
+      timerContainer.classList.add("red");
+    }
+
+    if (waktu <= 0) {
+      clearInterval(timerInterval);
+      lanjutOtomatis();
+    }
+  }, 1000);
+}
+
+function tampilkanSoal() {
+
+  if (currentIndex >= soalAcak.length) {
+    selesai();
+    return;
+  }
+
+  const soal = soalAcak[currentIndex];
+  soal.opsi = shuffle([...soal.opsi]);
+
+  progressText.innerText = `Soal ${currentIndex + 1} dari ${soalAcak.length}`;
+
+  quizDiv.innerHTML = `
+    <p><b>${soal.pertanyaan}</b></p>
+    <div class="opsi">
+      ${soal.opsi.map(opsi => `
+        <label>
+          <input type="radio" name="jawaban" value="${opsi}">
+          ${opsi}
+        </label>
+      `).join("")}
+    </div>
+  `;
+
+  mulaiTimer();
+}
+
+function lanjutOtomatis() {
+
+  const jawaban = document.querySelector('input[name="jawaban"]:checked');
+
+  if (jawaban) {
+    jawabanUser[currentIndex] = jawaban.value;
+
+    if (jawaban.value === soalAcak[currentIndex].jawaban) {
+      skor += 100 / soalAcak.length;
+    }
+  } else {
+    jawabanUser[currentIndex] = "Tidak dijawab";
+  }
+
+  currentIndex++;
+  tampilkanSoal();
+}
+
+nextBtn.addEventListener("click", () => {
+  lanjutOtomatis();
+});
+
+function selesai() {
+
+  clearInterval(timerInterval);
+
+  document.querySelector(".timer").style.display = "none";
+  nextBtn.style.display = "none";
+  progressText.innerText = "";
+
+  let hasilHTML = `<h3>Skor kamu: ${Math.round(skor)}</h3>`;
+
+  soalAcak.forEach((soal, index) => {
+
+    const user = jawabanUser[index];
+    const benar = soal.jawaban;
+
+    hasilHTML += `
+      <div style="margin-bottom:20px">
+        <b>Soal ${index + 1}</b><br>
+        ${soal.pertanyaan}<br><br>
+
+        Jawaban: 
+        <span style="color:${user === benar ? "lime" : "red"}">
+          ${user}
+        </span><br>
+
+        Jawaban benar: 
+        <span style="color:lime">${benar}</span>
+      </div>
+    `;
+  });
+
+  quizDiv.innerHTML = hasilHTML;
+}
+
+tampilkanSoal();
+
+</script>
+
+</body>
+</html>

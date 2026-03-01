@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Mtk</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 13h2v8H3zm4-8h2v13H7zm4-2h2v15h-2zm4 4h2v11h-2zm4-2h2v13h-2z"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Kelompok 3</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#penjelasan">Penjelasan</a></li>
+                <li><a href="#analytics">Contoh soal && Quiz </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="geometric-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+            <div class="shape shape4"></div>
+            <div class="shape shape5"></div>
+            <div class="shape shape6"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Bentuk Persamaan Umum Lingkaran</h1>
+                <p>Website ini dibuat oleh kelompok 3 untuk membahas materi tentang bentuk umum persamaan lingkaran</p>
+                <a href="#penjelasan" class="cta-button">penjelasan</a>
+            </div>  
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section" id="penjelasan">
+        <div class="dashboard-container">
+            <h2 class="section-title">Penjelasan</h2>
+                <h2>Bentuk Persamaan Umum Lingkaran</h2>
+                <p>adalah persamaan yang digunakan untuk mencari titik pusat dan jari-jari.
+                    <br>
+                    <br>Rumus Umum:
+                    <br><b>x² + y² + Ax + By + C = 0</b>
+                    <br>
+                    <br>
+                    Keterangan:
+                    <ul>
+                        <li>A = Koefisien x</li>
+                        <li>B = Koefisien y </li>
+                        <li>C = Konstanta</li> 
+                    </ul>
+
+                    Bentuk ini berasal dari penjabaran bentuk baku, yakni <b>(x-a)² + (y-b)² = r²</b>
+                </p>
+                <br>
+                <p><b>Pusat lingkaran</b>  adalah titik tengah tepat di dalam lingkaran yang berjarak sama ke semua titik di kelilingnya.
+                <br>Sementara <b>jari-jari (r)</b> adalah jarak dari titik pusat ke titik mana pun di keliling lingkaran. 
+                <br>Keduanya merupakan komponen dasar untuk mendefinisikan lingkaran.</p>
+  
+                <h3>Pusat Lingkaran</h3>
+                <p>
+                    $$ P = \left(-\frac{A}{2}, -\frac{B}{2}\right) \quad \text{atau} \quad
+                    \left(-\frac{1}{2}A^2, -\frac{1}{2}B^2\right) $$
+                </p>
+
+                <h3>Jari-jari</h3>
+                <p>
+                    $$ r = \sqrt{\left(-\frac{A}{2}\right)^2 + \left(-\frac{B}{2}\right)^2 - C}
+                    \quad \text{atau} \quad
+                    \sqrt{\frac{1}{4}A^2 + \frac{1}{4}B^2 - C} $$
+                </p>
+        </div>
+    </section>
+
+    <section class="analytics-section" id="analytics">
+        <div class="dashboard-container">
+            <h2 class="section-title">Contoh Soal</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-item">
+                    <div class="metric-value">Contoh Soal 1:</div>
+                    <div class="metric-label">
+                        <h2>Berapa pusat dan jari-jari lingkaran L = x² + y² − 6x + 4y − 3 = 0?</h2><br>
+                        <p>Penyelesaian: Diketahui nilai A = -6, B = 4, dan C = -3.<br>
+                            $$
+                            P = \left( \frac{A}{-2}, \frac{B}{-2} \right)
+                            $$
+                            $$
+                            = \left( \frac{-6}{-2}, \frac{4}{-2} \right)
+                            $$
+                            Pusat lingkaran = (3, -2).<br>
+
+                            <b>Jari-jari</b><br>
+                            $$
+                            r = \sqrt{\frac{1}{4}A^2 + \frac{1}{4}B^2 - C}
+                            $$
+                            $$
+                            = \sqrt{\frac{1}{4}(-6)^2 + \frac{1}{4}(4)^2 - (-3)}
+                            $$
+                            $$
+                            = \sqrt{9 + 4 + 3}
+                            $$
+                            $$
+                            = \sqrt{16}
+                            $$
+                            $$
+                            = 4
+                            $$
+
+                            Jadi, pusat lingkarannya berada di titik (3, -2) dan jari-jarinya 4.
+                        </p>
+                    </div>
+                </div>
+                <div class="metric-item">
+                    <div class="metric-value">Contoh Soal 2:</div>
+                    <div class="metric-label">
+            
+                        <h2> Ubahlah persamaan lingkaran Berikut ini  ke dalam bentuk umum.</h2>
+                        <p> $$ (x + 1)^2 + (y - 5)^2 = 16 $$</p>
+                        <p><strong>Penyelesaian:</strong></p>
+                        <p>
+                            $$ (x + 1)^2 + (y - 5)^2 = 16 $$
+                            $$ (x^2 + 2x + 1) + (y^2 - 10y + 25) = 16 $$
+                            $$ x^2 + y^2 + 2x - 10y + 1 + 25 - 16 = 0 $$
+                            $$ x^2 + y^2 + 2x - 10y + 10 = 0 $$
+                        </p>
+                    </div>
+            </div>
+            <div class="metric-item">
+                    <div class="metric-value">silakan kilik tombol Quiz </div>
+                    <div class="metric-label">
+                        <br>
+                        <br>
+                        <br>
+                        <a href="QuizPg.html" class="cta-button">Quiz</a>
+                    </div>
+            </div>
+        </div>            
+    </section>
+      
+</body>               

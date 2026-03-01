@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<h2>quiz lingakran</h2>
+
+<div>Soal ke: <span id="nomorSoal"></span>/5</div>
+<div>Waktu: <span id="timer">120</span> detik</div>
+
+<hr>
+
+<div id="soal"></div>
+<br>
+
+<input type="text" id="jawabanUser" placeholder="Masukkan bentuk umum">
+<button id="next">Kirim Jawaban</button>
+
+<hr>
+
+<div id="hasilAkhir"></div>
+
+<script>
+
+const bankSoal = [
+   { soal: "Tentukan pusat dan jari-jari dari persamaan x² +y² − 6x + 8y − 11 = 0 jawab dengan Pusat = (... , ...) Jari-jari = ... ", jawaban: "Pusat = (3, −4)Jari-jari = 6" },
+   { soal: "Tentukan persamaan lingkaran yang berpusat di (2, −1) dan berjari-jari 5 dalam bentuk umum. ", jawaban: "x² + y² - 4x + 2y - 20 = 0" },
+   { soal: "", jawaban: "" },
+   { soal: "", jawaban: "" },
+   { soal: "", jawaban: "" }
+];
+
+let totalSoal = 5;
+let currentSoalIndex = 0;
+let skor = 0;
+let soalAktif;
+let waktu = 120;
+let interval;
+let jawabanUserList = [];
+
+function bersihkan(teks) {
+   return teks.replace(/\s/g, "").toLowerCase();
+}
+
+function mulaiTimer() {
+   waktu = 120;
+   document.getElementById("timer").textContent = waktu;
+
+   interval = setInterval(() => {
+      waktu--;
+      document.getElementById("timer").textContent = waktu;
+
+      if (waktu <= 0) {
+         clearInterval(interval);
+         kirimJawaban(); 
+      }
+   }, 1000);
+}
+
+function tampilkanSoal() {
+
+   if (currentSoalIndex >= totalSoal) {
+      tampilkanHasil();
+      return;
+   }
+
+   document.getElementById("nomorSoal").textContent = currentSoalIndex + 1;
+
+   const randomIndex = Math.floor(Math.random() * bankSoal.length);
+   soalAktif = bankSoal[randomIndex];
+
+   document.getElementById("soal").innerHTML = `$$ ${soalAktif.soal} $$`;
+   document.getElementById("jawabanUser").value = "";
+
+   MathJax.typeset();
+
+   mulaiTimer();
+}
+
+function kirimJawaban() {
+
+   clearInterval(interval);
+
+   const input = document.getElementById("jawabanUser").value;
+
+   jawabanUserList.push({
+      soal: soalAktif.soal,
+      jawabanBenar: soalAktif.jawaban,
+      jawabanUser: input
+   });
+
+   if (bersihkan(input) === bersihkan(soalAktif.jawaban)) {
+      skor++;
+   }
+
+   currentSoalIndex++;
+   tampilkanSoal();
+}
+
+function tampilkanHasil() {
+
+   document.getElementById("soal").style.display = "none";
+   document.getElementById("jawabanUser").style.display = "none";
+   document.getElementById("next").style.display = "none";
+   document.getElementById("timer").textContent = "Selesai";
+
+   let hasilHTML = `<h3>Ujian Selesai!</h3>`;
+   hasilHTML += `<p>Skor kamu: ${skor} / ${totalSoal}</p><hr>`;
+
+   jawabanUserList.forEach((item, index) => {
+      hasilHTML += `
+         <p><strong>Soal ${index+1}:</strong> $$ ${item.soal} $$</p>
+         <p>Jawaban kamu: ${item.jawabanUser}</p>
+         <p>Jawaban benar: ${item.jawabanBenar}</p>
+         <hr>
+      `;
+   });
+
+   document.getElementById("hasilAkhir").innerHTML = hasilHTML;
+   MathJax.typeset();
+}
+
+document.getElementById("next").addEventListener("click", kirimJawaban);
+
+tampilkanSoal();
+
+</script>
+
+</body>
+</html>
